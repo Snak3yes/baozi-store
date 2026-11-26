@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1800" viewBox="0 0 1500 1800">
+<rect width="1500" height="1800" fill="white"/>
+<rect x="480" y="65" width="970" height="1675" fill="none" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="110" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="42" fill="#172a3a">Baozi Store — API REST</text>
+<line x1="250" y1="850" x2="610" y2="225" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="225.0" rx="355.0" ry="45.0" fill="#eff5fa" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="225" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Cadastrar cliente</text>
+<line x1="250" y1="850" x2="610" y2="353" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="353.0" rx="355.0" ry="45.0" fill="#eff5fa" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="353" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Listar clientes</text>
+<line x1="250" y1="850" x2="610" y2="481" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="481.0" rx="355.0" ry="45.0" fill="#eff5fa" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="481" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Consultar cliente por ID</text>
+<line x1="250" y1="850" x2="610" y2="609" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="609.0" rx="355.0" ry="45.0" fill="#eff5fa" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="609" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Excluir cliente</text>
+<line x1="250" y1="850" x2="610" y2="737" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="737.0" rx="355.0" ry="45.0" fill="#f2f7f4" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="737" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Cadastrar produto</text>
+<line x1="250" y1="850" x2="610" y2="865" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="865.0" rx="355.0" ry="45.0" fill="#f2f7f4" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="865" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Listar produtos</text>
+<line x1="250" y1="850" x2="610" y2="993" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="993.0" rx="355.0" ry="45.0" fill="#f2f7f4" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="993" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Consultar produto por ID</text>
+<line x1="250" y1="850" x2="610" y2="1121" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="1121.0" rx="355.0" ry="45.0" fill="#f2f7f4" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="1121" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Excluir produto</text>
+<line x1="250" y1="850" x2="610" y2="1249" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="1249.0" rx="355.0" ry="45.0" fill="#f8f5ee" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="1249" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Registrar pedido</text>
+<line x1="250" y1="850" x2="610" y2="1377" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="1377.0" rx="355.0" ry="45.0" fill="#f8f5ee" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="1377" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Listar pedidos</text>
+<line x1="250" y1="850" x2="610" y2="1505" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="1505.0" rx="355.0" ry="45.0" fill="#f8f5ee" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="1505" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Consultar pedido por ID</text>
+<line x1="250" y1="850" x2="610" y2="1633" stroke="#596773" stroke-width="2"/>
+<ellipse cx="965.0" cy="1633.0" rx="355.0" ry="45.0" fill="#f8f5ee" stroke="#24394b" stroke-width="3"/>
+<text x="965" y="1633" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="35" fill="#172a3a">Excluir pedido</text>
+<ellipse cx="175.0" cy="770.0" rx="35.0" ry="35.0" fill="white" stroke="#172a3a" stroke-width="4"/>
+<line x1="175" y1="805" x2="175" y2="940" stroke="#172a3a" stroke-width="4"/>
+<line x1="100" y1="850" x2="250" y2="850" stroke="#172a3a" stroke-width="4"/>
+<line x1="175" y1="940" x2="115" y2="1020" stroke="#172a3a" stroke-width="4"/>
+<line x1="175" y1="940" x2="235" y2="1020" stroke="#172a3a" stroke-width="4"/>
+<text x="175" y="1070" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="34" fill="#172a3a">Usuário da API</text>
+<text x="750" y="1780" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="24" fill="#52606b">Casos de uso — Baozi Store</text>
+</svg>

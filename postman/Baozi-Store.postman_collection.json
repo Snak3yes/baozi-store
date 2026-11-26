@@ -1,0 +1,346 @@
+{
+  "info": {
+    "name": "Baozi Store - Felipe Robert - RU 5180133",
+    "description": "Cadastro, consulta e exclusão de clientes, produtos e pedidos. Caso de teste: João compra 3 unidades de Baozi de porco, a R$ 8,50 cada.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "clienteId",
+      "value": ""
+    },
+    {
+      "key": "produtoId",
+      "value": ""
+    },
+    {
+      "key": "pedidoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Criar Cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/clientes",
+        "description": "Criar Cliente.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João\",\n  \"clienteDesde\": \"2026-11-26\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const c = pm.response.json();",
+              "pm.collectionVariables.set(\"clienteId\", c.id);",
+              "pm.test(\"Nome do cliente correto\", () => pm.expect(c.nome).to.eql(\"João\"));",
+              "pm.test(\"Data correta\", () => pm.expect(c.clienteDesde).to.eql(\"2026-11-26\"));",
+              "pm.test(\"Location do cliente\", () => pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/clientes/\" + c.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Criar Produto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/produtos",
+        "description": "Criar Produto.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Baozi de porco\",\n  \"preco\": 8.5,\n  \"estoque\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const p = pm.response.json();",
+              "pm.collectionVariables.set(\"produtoId\", p.id);",
+              "pm.test(\"Produto e preço corretos\", () => { pm.expect(p.nome).to.eql(\"Baozi de porco\"); pm.expect(p.preco).to.eql(8.5); });",
+              "pm.test(\"Produto disponível\", () => pm.expect(p.estoque).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Criar Pedido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/pedidos",
+        "description": "Criar Pedido.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clienteId\": {{clienteId}},\n  \"produtoId\": {{produtoId}},\n  \"quantidade\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const p = pm.response.json();",
+              "pm.collectionVariables.set(\"pedidoId\", p.id);",
+              "pm.test(\"Cliente e produto vinculados\", () => { pm.expect(p.clienteId).to.eql(Number(pm.collectionVariables.get(\"clienteId\"))); pm.expect(p.produtoId).to.eql(Number(pm.collectionVariables.get(\"produtoId\"))); });",
+              "pm.test(\"Quantidade correta\", () => pm.expect(p.quantidade).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Listar Clientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/clientes",
+        "description": "Listar Clientes."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const lista = pm.response.json();",
+              "pm.test(\"Resposta é uma lista\", () => pm.expect(lista).to.be.an(\"array\"));",
+              "pm.test(\"Cadastro presente\", () => pm.expect(lista.some(x => x.id === Number(pm.collectionVariables.get(\"clienteId\")))).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Listar Produtos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/produtos",
+        "description": "Listar Produtos."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const lista = pm.response.json();",
+              "pm.test(\"Resposta é uma lista\", () => pm.expect(lista).to.be.an(\"array\"));",
+              "pm.test(\"Cadastro presente\", () => pm.expect(lista.some(x => x.id === Number(pm.collectionVariables.get(\"produtoId\")))).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Listar Pedidos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pedidos",
+        "description": "Listar Pedidos."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const lista = pm.response.json();",
+              "pm.test(\"Resposta é uma lista\", () => pm.expect(lista).to.be.an(\"array\"));",
+              "pm.test(\"Cadastro presente\", () => pm.expect(lista.some(x => x.id === Number(pm.collectionVariables.get(\"pedidoId\")))).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Consultar Cliente por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/clientes/{{clienteId}}",
+        "description": "Consultar Cliente por ID."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ID correto\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"clienteId\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Consultar Produto por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/produtos/{{produtoId}}",
+        "description": "Consultar Produto por ID."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ID correto\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"produtoId\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Consultar Pedido por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pedidos/{{pedidoId}}",
+        "description": "Consultar Pedido por ID."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ID correto\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"pedidoId\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Excluir Pedido",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/pedidos/{{pedidoId}}",
+        "description": "Excluir Pedido."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Corpo vazio\", () => pm.expect(pm.response.text()).to.eql(\"\"));",
+              "pm.sendRequest(pm.variables.replaceIn(\"{{baseUrl}}/pedidos/{{pedidoId}}\"), (err, res) => {",
+              "  pm.test(\"Excluído: consulta retorna 404\", () => { pm.expect(err).to.eql(null); pm.expect(res.code).to.eql(404); });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Excluir Cliente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/clientes/{{clienteId}}",
+        "description": "Excluir Cliente."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Corpo vazio\", () => pm.expect(pm.response.text()).to.eql(\"\"));",
+              "pm.sendRequest(pm.variables.replaceIn(\"{{baseUrl}}/clientes/{{clienteId}}\"), (err, res) => {",
+              "  pm.test(\"Excluído: consulta retorna 404\", () => { pm.expect(err).to.eql(null); pm.expect(res.code).to.eql(404); });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - Excluir Produto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/produtos/{{produtoId}}",
+        "description": "Excluir Produto."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Corpo vazio\", () => pm.expect(pm.response.text()).to.eql(\"\"));",
+              "pm.sendRequest(pm.variables.replaceIn(\"{{baseUrl}}/produtos/{{produtoId}}\"), (err, res) => {",
+              "  pm.test(\"Excluído: consulta retorna 404\", () => { pm.expect(err).to.eql(null); pm.expect(res.code).to.eql(404); });",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
